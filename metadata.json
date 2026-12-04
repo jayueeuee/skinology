@@ -1,0 +1,8 @@
+{
+  "name": "SKINOLOGY — Luxury Skincare & Aesthetic Clinic",
+  "description": "Discover a more confident version of yourself at SKINOLOGY through professional skincare and aesthetic treatments in a comfortable, welcoming clinic environment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

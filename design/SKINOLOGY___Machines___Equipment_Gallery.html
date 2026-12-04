@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKINOLOGY — Machines &amp; Equipment Gallery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a3b650b35bb1e7f4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F3ED',
+        'champagne-beige': '#E9DED0',
+        'soft-nude': '#D6BFA9',
+        'elegant-gold': '#B99A68',
+        'deep-charcoal': '#252321',
+        'pure-white': '#FFFFFF',
+        'primary': '#745A2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B99A68',
+        'on-primary-container': '#271900',
+        'secondary': '#6A5C47',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E9DED0',
+        'on-secondary-container': '#3A2F1D',
+        'background': '#F7F3ED',
+        'on-background': '#252321',
+        'surface': '#F7F3ED',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF6F0',
+        'surface-container': '#E9DED0',
+        'surface-container-high': '#E2D5C4',
+        'surface-container-highest': '#D6BFA9',
+        'on-surface': '#252321',
+        'on-surface-variant': '#5A5248',
+        'outline': '#8C8174',
+        'outline-variant': '#D6BFA9',
+        'inverse-surface': '#252321',
+        'inverse-on-surface': '#F7F3ED',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#3A5A40',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3EDE5',
+        'on-success-container': '#1B3320',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '80px',
+        'section-lg': '112px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Bodoni"', 'sans-serif'],
+        'headline': ['"Libre Bodoni"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'card-hover': '450ms',
+        'surface-enter': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Libre+Bodoni:ital,wght@0,400;0,500;1,400&amp;family=Spline+Sans+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html, body { background-color: #F7F3ED; color: #252321; overflow-x: hidden; }
+    .perspective-1000 { perspective: 1000px; }
+    .tilt-card { transform-style: preserve-3d; will-change: transform; }
+    .glass-nav { background-color: rgba(247, 243, 237, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  </style>
+</head>
+<body class="bg-warm-ivory text-deep-charcoal font-body antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- SHARED HEADER SHELL -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 py-4">
+      <nav aria-label="Primary Navigation" class="glass-nav rounded-full border border-outline-variant/50 px-5 md:px-7 py-3 flex items-center justify-between gap-4 shadow-sm">
+        <a href="../skinology-clinic/SkinologyClinic.html" class="flex items-center gap-2.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-elegant-gold" aria-hidden="true"></span>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-wider text-deep-charcoal">SKINOLOGY</span>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-7">
+          <a href="../skinology-clinic/SkinologyClinic.html#about" class="font-label text-label-lg uppercase text-deep-charcoal hover:text-primary transition-colors"><span data-design-text-token="label-lg">About</span></a>
+          <a href="../treatments-services/TreatmentsServices.html" class="font-label text-label-lg uppercase text-deep-charcoal hover:text-primary transition-colors"><span data-design-text-token="label-lg">Treatments</span></a>
+          <a href="../skinology-clinic/SkinologyClinic.html#womens-gallery" class="font-label text-label-lg uppercase text-deep-charcoal hover:text-primary transition-colors"><span data-design-text-token="label-lg">Gallery</span></a>
+          <a href="#machines-showcase" aria-current="page" class="font-label text-label-lg uppercase text-primary border-b border-primary pb-0.5"><span data-design-text-token="label-lg">Equipment</span></a>
+          <a href="../skinology-clinic/SkinologyClinic.html#contact" class="font-label text-label-lg uppercase text-deep-charcoal hover:text-primary transition-colors"><span data-design-text-token="label-lg">Contact</span></a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="../appointment-booking/AppointmentBooking.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden md:inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-on-primary uppercase transition-transform duration-state-change ease-state-change hover:scale-[1.02]">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Book Appointment</span>
+          </a>
+          <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).showModal()" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-deep-charcoal">
+            <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="machines-showcase" class="pt-32 pb-24 px-5 md:px-10 max-w-7xl mx-auto w-full">
+    <div class="flex flex-col gap-3 max-w-2xl mb-12">
+      <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-primary">Clinic Infrastructure</span>
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-charcoal">Advanced Skinology Equipment</h1>
+      <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+        Authentic photography of our clinic treatment suites and aesthetic equipment. Equipment titles and descriptions below are editable so your clinic can insert confirmed details.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch perspective-1000">
+      <!-- Featured Large Equipment Image -->
+      <article class="lg:col-span-7 tilt-card group bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/50 shadow-md flex flex-col justify-between">
+        <button type="button" onclick="openEquipmentModal(0)" class="text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <div class="aspect-[16/11] overflow-hidden bg-champagne-beige">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlF9a8n7TJADnxtRPD6wEDiX1ZlXCd_6ynRiM5EbQyZ0Iwt_10PCmrAo7-DFbeha_GX5Ifoeq-7zIaYDc5vRx-aRu6pEaudlcbGfNfiXb8DxrjQtCpPqZkvz88BinZYsZzKuLu-m9J1QTd_v5ZwtOjdfjsOFeA2Lb_OPsoeR5PXUv_MNHqxTEIhDPWUr1f3TTO40rwOe0X2wMBI0Jb8UcGLfW-WofbNRhrVviDVM5uiQfgBKcXYtYFMJ0" alt="Primary aesthetic laser system inside SKINOLOGY clinic suite" class="w-full h-full object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="a472c75a39534eac===../../uploads/image-a68f64.png">
+          </div>
+        </button>
+        <div class="p-6 md:p-8 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Featured Clinic System</span>
+            <button type="button" onclick="openEquipmentModal(0)" class="inline-flex items-center gap-1.5 font-label text-label-sm uppercase text-primary">
+              <span>Inspect</span>
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </button>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-charcoal">[Editable: Primary Aesthetic Laser System]</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            [Editable Equipment Description]: Add the clinic-confirmed name and overview of how this system supports personalized skin treatments.
+          </p>
+        </div>
+      </article>
+
+      <!-- Supporting Equipment Cards -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <article class="tilt-card group bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/50 shadow-md flex-1 flex flex-col">
+          <button type="button" onclick="openEquipmentModal(1)" class="text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="aspect-[16/10] overflow-hidden bg-champagne-beige">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGFvcNqWBd6CxQ39Yd5zCcJmnv_QyNbNepjpC4lQb8sU9UexE6mgocK-gzR79HFBeGORB4hMGE74DeNxDdqkDil0rY3WgKrJUHWQ29p9FifojGl0FlUBfalnV1Zh7hIqWd3TcQtb03GJgniKHc505cnmdgGBxVMpi2NfT2kcannDRpUD2at9MSsE7aqnhZXkBK-VdeeKYHCgXKUJh8gCugbRl0MUWMxCo9f8aUXQHwIN5cO3tTEOblSStm" alt="SKINOLOGY integrated treatment suite" class="w-full h-full object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="5aaac6b7c20c3a00===../../uploads/image-ad9fe1.png">
+            </div>
+          </button>
+          <div class="p-5 flex flex-col gap-1.5">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-charcoal">[Editable: Integrated Treatment Suite]</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Private, sunlit clinical room designed for client comfort and precision care.</p>
+          </div>
+        </article>
+
+        <article class="tilt-card group bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/50 shadow-md flex-1 flex flex-col">
+          <button type="button" onclick="openEquipmentModal(2)" class="text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="aspect-[16/10] overflow-hidden bg-champagne-beige">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEzSRJneYlcysiRpcwMupYFi-yMAFM_YRoMY2rq7jctDalI9dX_B-ZW1SLl_l7aciMZyZmfWiCMpPaLJF6o1AvLRTMiD7juLB90mcuiZxP1Zzs9QByUR8Og6p9kuiLFSPm3tsWNN9-posEktdUeScq8luftSvOg4QtkVS62bbXlgritXcvW3EaMpt5_LfaT4PNw0XpAv4zhF6Jg9gey0SIEjpVKMsKZtKxNiX9iaBRNo9V8nUOTy21bFK0qdIi4FjfJUs" alt="Hydro-cleansing aesthetic workstation" class="w-full h-full object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="9787dacfa79a9beb===../../images/machine_hydrafacial_unit.jpg">
+            </div>
+          </button>
+          <div class="p-5 flex flex-col gap-1.5">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-charcoal">[Editable: Hydro-Cleansing Workstation]</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Dedicated facial cleansing and hydration station for gentle skin prep.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- SHARED FOOTER SHELL -->
+  <footer class="bg-deep-charcoal text-warm-ivory pt-16 pb-10 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-warm-ivory/15">
+        <div class="md:col-span-4 flex flex-col gap-4">
+          <span data-design-text-token="headline-md" class="font-display text-headline-md tracking-wider text-pure-white">SKINOLOGY</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-champagne-beige/80 max-w-xs">
+            Your Skin. Your Confidence. Our Care. Personalized skincare and aesthetic treatments in a calm clinical sanctuary.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <span class="font-label text-label-sm uppercase text-elegant-gold mb-1">Navigation</span>
+          <a href="../skinology-clinic/SkinologyClinic.html" class="font-body text-body-md text-champagne-beige/85 hover:text-pure-white">Home</a>
+          <a href="../treatments-services/TreatmentsServices.html" class="font-body text-body-md text-champagne-beige/85 hover:text-pure-white">Treatments</a>
+          <a href="../appointment-booking/AppointmentBooking.html" class="font-body text-body-md text-champagne-beige/85 hover:text-pure-white">Book Appointment</a>
+        </div>
+        <div class="md:col-span-5 flex flex-col md:items-end justify-between gap-4">
+          <a href="mailto:jayrahane3115@gmail.com" class="font-body text-body-md text-champagne-beige/85 hover:text-pure-white">jayrahane3115@gmail.com</a>
+          <p class="font-body text-body-md text-champagne-beige/75">Designed &amp; Developed by Jay Rahane.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EQUIPMENT LIGHTBOX -->
+  <dialog id="eq-modal" aria-labelledby="eq-title" class="rounded-xl bg-deep-charcoal text-warm-ivory p-5 md:p-6 max-w-3xl w-full border border-warm-ivory/20 shadow-2xl backdrop:bg-deep-charcoal/85">
+    <div class="flex items-center justify-between pb-3">
+      <h2 id="eq-title" class="font-headline text-title-md text-pure-white"></h2>
+      <button type="button" onclick="document.getElementById(&#39;eq-modal&#39;).close()" aria-label="Close equipment preview" class="w-9 h-9 rounded-full border border-warm-ivory/30 inline-flex items-center justify-center text-pure-white">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="rounded-lg overflow-hidden bg-deep-charcoal flex items-center justify-center max-h-[68vh]">
+      <img id="eq-img" src alt class="max-h-[64vh] w-auto object-contain">
+    </div>
+    <p id="eq-desc" class="font-body text-body-md text-champagne-beige/85 pt-4"></p>
+  </dialog>
+
+  <dialog id="mobile-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-drawer-title" class="m-0 ml-auto h-full max-w-xs w-full bg-warm-ivory text-deep-charcoal p-6 border-l border-outline-variant backdrop:bg-deep-charcoal/50">
+    <header class="flex items-center justify-between pb-5 border-b border-outline-variant/50">
+      <h2 id="mobile-drawer-title" class="font-display text-title-lg text-deep-charcoal">SKINOLOGY</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" aria-label="Close navigation menu" class="w-9 h-9 rounded-full border border-outline-variant inline-flex items-center justify-center text-deep-charcoal">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-5 py-6">
+      <a href="../skinology-clinic/SkinologyClinic.html" class="font-body text-body-lg text-deep-charcoal">Home</a>
+      <a href="../treatments-services/TreatmentsServices.html" class="font-body text-body-lg text-deep-charcoal">Treatments</a>
+      <a href="#machines-showcase" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" class="font-body text-body-lg text-primary">Equipment</a>
+      <a href="../appointment-booking/AppointmentBooking.html" class="mt-2 inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg uppercase">Book Appointment</a>
+    </nav>
+  </dialog>
+
+  <script data-stitch-original-script="a472c75a39534eac===../../uploads/image-a68f64.png|||5aaac6b7c20c3a00===../../uploads/image-ad9fe1.png|||9787dacfa79a9beb===../../images/machine_hydrafacial_unit.jpg">
+    const eqItems = [
+      {
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrDlF9a8n7TJADnxtRPD6wEDiX1ZlXCd_6ynRiM5EbQyZ0Iwt_10PCmrAo7-DFbeha_GX5Ifoeq-7zIaYDc5vRx-aRu6pEaudlcbGfNfiXb8DxrjQtCpPqZkvz88BinZYsZzKuLu-m9J1QTd_v5ZwtOjdfjsOFeA2Lb_OPsoeR5PXUv_MNHqxTEIhDPWUr1f3TTO40rwOe0X2wMBI0Jb8UcGLfW-WofbNRhrVviDVM5uiQfgBKcXYtYFMJ0',
+        title: '[Editable: Primary Aesthetic Laser System]',
+        desc: '[Editable Equipment Description]: Add the clinic-confirmed name and overview of how this system supports personalized skin treatments.'
+      },
+      {
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrAGFvcNqWBd6CxQ39Yd5zCcJmnv_QyNbNepjpC4lQb8sU9UexE6mgocK-gzR79HFBeGORB4hMGE74DeNxDdqkDil0rY3WgKrJUHWQ29p9FifojGl0FlUBfalnV1Zh7hIqWd3TcQtb03GJgniKHc505cnmdgGBxVMpi2NfT2kcannDRpUD2at9MSsE7aqnhZXkBK-VdeeKYHCgXKUJh8gCugbRl0MUWMxCo9f8aUXQHwIN5cO3tTEOblSStm',
+        title: '[Editable: Integrated Treatment Suite]',
+        desc: 'Private, sunlit clinical room designed for client comfort and precision care.'
+      },
+      {
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrBEzSRJneYlcysiRpcwMupYFi-yMAFM_YRoMY2rq7jctDalI9dX_B-ZW1SLl_l7aciMZyZmfWiCMpPaLJF6o1AvLRTMiD7juLB90mcuiZxP1Zzs9QByUR8Og6p9kuiLFSPm3tsWNN9-posEktdUeScq8luftSvOg4QtkVS62bbXlgritXcvW3EaMpt5_LfaT4PNw0XpAv4zhF6Jg9gey0SIEjpVKMsKZtKxNiX9iaBRNo9V8nUOTy21bFK0qdIi4FjfJUs',
+        title: '[Editable: Hydro-Cleansing Workstation]',
+        desc: 'Dedicated facial cleansing and hydration station for gentle skin prep.'
+      }
+    ];
+    function openEquipmentModal(idx) {
+      const item = eqItems[idx];
+      document.getElementById('eq-title').textContent = item.title;
+      document.getElementById('eq-img').src = item.src;
+      document.getElementById('eq-img').alt = item.title;
+      document.getElementById('eq-desc').textContent = item.desc;
+      document.getElementById('eq-modal').showModal();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
+      if (!prefersReduced && !isMobile) {
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

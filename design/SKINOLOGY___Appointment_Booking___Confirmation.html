@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKINOLOGY — Appointment Booking &amp; Confirmation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a3b650b35bb1e7f4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F3ED',
+        'champagne-beige': '#E9DED0',
+        'soft-nude': '#D6BFA9',
+        'elegant-gold': '#B99A68',
+        'deep-charcoal': '#252321',
+        'pure-white': '#FFFFFF',
+        'primary': '#745A2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B99A68',
+        'on-primary-container': '#271900',
+        'secondary': '#6A5C47',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E9DED0',
+        'on-secondary-container': '#3A2F1D',
+        'background': '#F7F3ED',
+        'on-background': '#252321',
+        'surface': '#F7F3ED',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF6F0',
+        'surface-container': '#E9DED0',
+        'surface-container-high': '#E2D5C4',
+        'surface-container-highest': '#D6BFA9',
+        'on-surface': '#252321',
+        'on-surface-variant': '#5A5248',
+        'outline': '#8C8174',
+        'outline-variant': '#D6BFA9',
+        'inverse-surface': '#252321',
+        'inverse-on-surface': '#F7F3ED',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#3A5A40',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3EDE5',
+        'on-success-container': '#1B3320',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '80px',
+        'section-lg': '112px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Bodoni"', 'sans-serif'],
+        'headline': ['"Libre Bodoni"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'card-hover': '450ms',
+        'surface-enter': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Libre+Bodoni:ital,wght@0,400;0,500;1,400&amp;family=Spline+Sans+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html, body { background-color: #F7F3ED; color: #252321; overflow-x: hidden; }
+    .glass-nav { background-color: rgba(247, 243, 237, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  </style>
+</head>
+<body class="bg-warm-ivory text-deep-charcoal font-body antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- SHARED HEADER SHELL -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 py-4">
+      <nav aria-label="Primary Navigation" class="glass-nav rounded-full border border-outline-variant/50 px-5 md:px-7 py-3 flex items-center justify-between gap-4 shadow-sm">
+        <a href="../skinology-clinic/SkinologyClinic.html" class="flex items-center gap-2.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-elegant-gold" aria-hidden="true"></span>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-wider text-deep-charcoal">SKINOLOGY</span>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-7">
+          <a href="../skinology-clinic/SkinologyClinic.html#about" class="font-label text-label-lg uppercase text-deep-charcoal hover:text-primary transition-colors"><span data-design-text-token="label-lg">About</span></a>
+          <a href="../treatments-services/TreatmentsServices.html" class="font-label text-label-lg uppercase text-deep-charcoal hover:text-primary transition-colors"><span data-design-text-token="label-lg">Treatments</span></a>
+          <a href="../skinology-clinic/SkinologyClinic.html#womens-gallery" class="font-label text-label-lg uppercase text-deep-charcoal hover:text-primary transition-colors"><span data-design-text-token="label-lg">Gallery</span></a>
+          <a href="../machines-gallery/MachinesGallery.html" class="font-label text-label-lg uppercase text-deep-charcoal hover:text-primary transition-colors"><span data-design-text-token="label-lg">Equipment</span></a>
+          <a href="../skinology-clinic/SkinologyClinic.html#contact" class="font-label text-label-lg uppercase text-deep-charcoal hover:text-primary transition-colors"><span data-design-text-token="label-lg">Contact</span></a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="open-admin-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-outline-variant text-deep-charcoal hover:bg-champagne-beige transition-colors">
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Admin</span>
+            <span id="admin-count-badge" class="font-mono text-mono-sm text-primary">0</span>
+          </button>
+
+          <a href="#booking-section" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden md:inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-on-primary uppercase transition-transform duration-state-change ease-state-change hover:scale-[1.02]">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Book Appointment</span>
+          </a>
+
+          <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).showModal()" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-deep-charcoal">
+            <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="booking-section" class="pt-32 pb-24 px-5 md:px-10 max-w-7xl mx-auto w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <!-- Left Editorial Context -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div class="flex items-center gap-3">
+          <span id="step-pill-1" class="px-3.5 py-1 rounded-full bg-deep-charcoal text-warm-ivory font-mono text-mono-sm">01 · Request</span>
+          <span id="step-pill-2" class="px-3.5 py-1 rounded-full bg-champagne-beige text-on-surface-variant font-mono text-mono-sm">02 · Confirmation</span>
+        </div>
+
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-charcoal">Book an Appointment</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Select your preferred treatment and schedule. Our clinic team reviews every request and confirms availability directly with you.
+        </p>
+
+        <div class="rounded-xl overflow-hidden border border-outline-variant/50 shadow-sm bg-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuL1RZQP3xkx2V0-eke4LxRbcKjX7JP-u4x29_1DFe8V8r9MM8k5NNmjq-s_j14ewllW4eabsk9uIGR3LUzGCr0ctyXKEP5qhV3gqVwuVTRbtXeCvhnyewplw08o9KBlHcpv2tIjVi1iEIF-W02F-C-nf9DZhfqxiSUslBL1W2dDRgY_h1HZg1DXYu79EAXgnHFH85nhEqhQRoevn1OBxZTO9XKzuAtzUMigxPYNRrwAmFCI8Et9btY379LhirJB6CuiAenQ" alt="SKINOLOGY consultation lounge" class="w-full h-48 object-cover" data-stitch-original-src="722fb13647368dd7===../../images/clinic_consultation_lounge.jpg">
+          <div class="p-5 flex flex-col gap-2">
+            <p class="font-body text-body-md text-deep-charcoal">Clinic Email: <a href="mailto:jayrahane3115@gmail.com" class="text-primary underline underline-offset-4">jayrahane3115@gmail.com</a></p>
+            <p class="font-body text-body-md text-on-surface-variant">Sanganer, Maharashtra, India</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Form & Confirmation Card -->
+      <div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 md:p-10 border border-outline-variant/50 shadow-lg">
+
+        <!-- STEP 1: BOOKING FORM -->
+        <form id="booking-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-charcoal">Full Name *</span>
+            <input id="book-name" name="fullName" type="text" required placeholder="Your full name" class="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+            <span id="err-name" role="alert" class="hidden font-body text-body-md text-error"></span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-charcoal">Email Address *</span>
+            <input id="book-email" name="email" type="email" required placeholder="you@example.com" class="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+            <span id="err-email" role="alert" class="hidden font-body text-body-md text-error"></span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-charcoal">Contact Number *</span>
+            <input id="book-phone" name="phone" type="tel" required inputmode="tel" placeholder="+91 98XXX XXXXX" class="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+            <span id="err-phone" role="alert" class="hidden font-body text-body-md text-error"></span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-charcoal">Preferred Treatment *</span>
+            <select id="book-treatment" name="treatment" required class="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value>Select a treatment category</option>
+              <option value="Facial Treatments">Facial Treatments</option>
+              <option value="Skin Rejuvenation">Skin Rejuvenation</option>
+              <option value="Laser Treatments">Laser Treatments</option>
+              <option value="Acne Care">Acne Care</option>
+              <option value="Pigmentation Care">Pigmentation Care</option>
+              <option value="Skin Brightening">Skin Brightening</option>
+              <option value="Anti-Aging Treatments">Anti-Aging Treatments</option>
+              <option value="Other Available Skin Treatments">Other Available Skin Treatments</option>
+            </select>
+            <span id="err-treatment" role="alert" class="hidden font-body text-body-md text-error"></span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-charcoal">Preferred Date *</span>
+            <input id="book-date" name="date" type="date" required class="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+            <span id="err-date" role="alert" class="hidden font-body text-body-md text-error"></span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-charcoal">Preferred Time *</span>
+            <select id="book-time" name="time" required class="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value>Select preferred slot</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="11:30 AM">11:30 AM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="04:00 PM">04:00 PM</option>
+              <option value="05:30 PM">05:30 PM</option>
+            </select>
+            <span id="err-time" role="alert" class="hidden font-body text-body-md text-error"></span>
+          </label>
+
+          <label class="sm:col-span-2 flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-charcoal">Additional Message</span>
+            <textarea id="book-message" name="message" rows="3" placeholder="Share any skin concerns or preferred callback notes..." class="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+          </label>
+
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-on-primary uppercase transition-transform duration-state-change hover:scale-[1.01]">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Request Appointment</span>
+              <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- STEP 2: DEDICATED CONFIRMATION SCREEN VIEW -->
+        <div id="confirmation-view" class="hidden flex-col gap-6">
+          <div class="flex items-center gap-3 text-success">
+            <span class="w-11 h-11 rounded-full bg-success-container flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-6 h-6 text-on-success-container" aria-hidden="true"></i>
+            </span>
+            <div>
+              <span class="font-label text-label-sm uppercase text-primary">Request Submitted</span>
+              <h2 class="font-headline text-headline-md text-deep-charcoal">Pending Clinic Confirmation</h2>
+            </div>
+          </div>
+
+          <p class="font-body text-body-md text-on-surface-variant">
+            Thank you. Your appointment request has been recorded. Our clinic coordinator will contact you to confirm your final appointment slot.
+          </p>
+
+          <div class="rounded-lg bg-warm-ivory border border-outline-variant/60 p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Reference ID</span>
+              <p id="conf-ref" class="font-mono text-mono-sm text-deep-charcoal mt-0.5"></p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Client Name</span>
+              <p id="conf-name" class="font-body text-body-md text-deep-charcoal mt-0.5"></p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Treatment Category</span>
+              <p id="conf-treatment" class="font-body text-body-md text-deep-charcoal mt-0.5"></p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Requested Date &amp; Time</span>
+              <p id="conf-datetime" class="font-body text-body-md text-deep-charcoal mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="resetToForm()" class="px-6 py-3 rounded-full border border-deep-charcoal text-deep-charcoal font-label text-label-sm uppercase hover:bg-champagne-beige">
+              Submit Another Request
+            </button>
+            <button type="button" onclick="openAdminModal()" class="px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase">
+              View Clinic Admin Queue
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- SHARED FOOTER SHELL -->
+  <footer class="bg-deep-charcoal text-warm-ivory pt-16 pb-10 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-warm-ivory/15">
+        <div class="md:col-span-4 flex flex-col gap-4">
+          <span data-design-text-token="headline-md" class="font-display text-headline-md tracking-wider text-pure-white">SKINOLOGY</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-champagne-beige/80 max-w-xs">
+            Your Skin. Your Confidence. Our Care. Personalized skincare and aesthetic treatments in a calm clinical sanctuary.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <span class="font-label text-label-sm uppercase text-elegant-gold mb-1">Navigation</span>
+          <a href="../skinology-clinic/SkinologyClinic.html" class="font-body text-body-md text-champagne-beige/85 hover:text-pure-white">Home</a>
+          <a href="../treatments-services/TreatmentsServices.html" class="font-body text-body-md text-champagne-beige/85 hover:text-pure-white">Treatments</a>
+          <a href="../machines-gallery/MachinesGallery.html" class="font-body text-body-md text-champagne-beige/85 hover:text-pure-white">Equipment</a>
+        </div>
+        <div class="md:col-span-5 flex flex-col md:items-end justify-between gap-4">
+          <a href="mailto:jayrahane3115@gmail.com" class="font-body text-body-md text-champagne-beige/85 hover:text-pure-white">jayrahane3115@gmail.com</a>
+          <p class="font-body text-body-md text-champagne-beige/75">Designed &amp; Developed by Jay Rahane.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLINIC ADMINISTRATOR QUEUE MODAL -->
+  <dialog id="admin-modal" aria-labelledby="admin-modal-title" class="rounded-xl bg-surface-container-lowest text-deep-charcoal p-6 max-w-2xl w-full border border-outline-variant shadow-2xl backdrop:bg-deep-charcoal/60">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant/40">
+      <div>
+        <span class="font-label text-label-sm uppercase text-primary">Clinic Administrator</span>
+        <h2 id="admin-modal-title" class="font-headline text-title-lg text-deep-charcoal mt-1">Appointment Requests Queue</h2>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;admin-modal&#39;).close()" aria-label="Close admin queue" class="w-9 h-9 rounded-full border border-outline-variant inline-flex items-center justify-center text-deep-charcoal">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div id="admin-list" class="py-5 flex flex-col gap-3 max-h-[55vh] overflow-y-auto"></div>
+    <footer class="flex items-center justify-between pt-4 border-t border-outline-variant/40">
+      <span class="font-body text-body-md text-on-surface-variant">Stored locally in this browser session.</span>
+      <button type="button" onclick="document.getElementById(&#39;admin-modal&#39;).close()" class="px-5 py-2.5 rounded-full bg-deep-charcoal text-warm-ivory font-label text-label-sm uppercase">Done</button>
+    </footer>
+  </dialog>
+
+  <dialog id="mobile-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-drawer-title" class="m-0 ml-auto h-full max-w-xs w-full bg-warm-ivory text-deep-charcoal p-6 border-l border-outline-variant backdrop:bg-deep-charcoal/50">
+    <header class="flex items-center justify-between pb-5 border-b border-outline-variant/50">
+      <h2 id="mobile-drawer-title" class="font-display text-title-lg text-deep-charcoal">SKINOLOGY</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" aria-label="Close navigation menu" class="w-9 h-9 rounded-full border border-outline-variant inline-flex items-center justify-center text-deep-charcoal">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-5 py-6">
+      <a href="../skinology-clinic/SkinologyClinic.html" class="font-body text-body-lg text-deep-charcoal">Home</a>
+      <a href="../treatments-services/TreatmentsServices.html" class="font-body text-body-lg text-deep-charcoal">Treatments</a>
+      <a href="../machines-gallery/MachinesGallery.html" class="font-body text-body-lg text-deep-charcoal">Equipment</a>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close(); openAdminModal();" class="text-left font-body text-body-lg text-primary">Clinic Admin Queue</button>
+    </nav>
+  </dialog>
+
+  <script>
+    function getBookings() {
+      try { return JSON.parse(localStorage.getItem('skinology_bookings') || '[]'); } catch (e) { return []; }
+    }
+    function saveBookings(list) {
+      try { localStorage.setItem('skinology_bookings', JSON.stringify(list)); } catch (e) {}
+    }
+    function renderAdminCount() {
+      const badge = document.getElementById('admin-count-badge');
+      if (badge) badge.textContent = String(getBookings().length);
+    }
+    function openAdminModal() {
+      const listEl = document.getElementById('admin-list');
+      const items = getBookings();
+      if (items.length === 0) {
+        listEl.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">No appointment requests submitted in this session yet.</p>';
+      } else {
+        listEl.innerHTML = items.map((item) => `
+          <div class="p-4 rounded-lg bg-warm-ivory border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="font-headline text-title-md text-deep-charcoal">${item.name} · <span class="text-primary">${item.treatment}</span></p>
+              <p class="font-body text-body-md text-on-surface-variant">${item.date} at ${item.time} · ${item.phone} · ${item.email}</p>
+              <p class="font-label text-label-sm uppercase text-primary mt-1">Status: ${item.status}</p>
+            </div>
+            <button type="button" onclick="removeBooking(${item.id})" class="self-start px-3 py-1.5 rounded-full border border-outline-variant text-deep-charcoal font-label text-label-sm uppercase">Remove</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('admin-modal').showModal();
+    }
+    function removeBooking(id) {
+      saveBookings(getBookings().filter((b) => b.id !== id));
+      renderAdminCount();
+      openAdminModal();
+    }
+    function resetToForm() {
+      document.getElementById('confirmation-view').classList.add('hidden');
+      document.getElementById('confirmation-view').classList.remove('flex');
+      document.getElementById('booking-form').classList.remove('hidden');
+      document.getElementById('step-pill-1').className = 'px-3.5 py-1 rounded-full bg-deep-charcoal text-warm-ivory font-mono text-mono-sm';
+      document.getElementById('step-pill-2').className = 'px-3.5 py-1 rounded-full bg-champagne-beige text-on-surface-variant font-mono text-mono-sm';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      renderAdminCount();
+      document.getElementById('open-admin-btn').addEventListener('click', openAdminModal);
+
+      // Pre-select treatment from query string if provided
+      const params = new URLSearchParams(window.location.search);
+      const t = params.get('treatment');
+      if (t) {
+        const sel = document.getElementById('book-treatment');
+        if (sel) sel.value = t;
+      }
+
+      const form = document.getElementById('booking-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fields = [
+          { id: 'book-name', err: 'err-name', msg: 'Please enter your full name.' },
+          { id: 'book-email', err: 'err-email', msg: 'Please enter a valid email address.' },
+          { id: 'book-phone', err: 'err-phone', msg: 'Please enter a contact number.' },
+          { id: 'book-treatment', err: 'err-treatment', msg: 'Please select a treatment category.' },
+          { id: 'book-date', err: 'err-date', msg: 'Please choose a preferred date.' },
+          { id: 'book-time', err: 'err-time', msg: 'Please choose a preferred time slot.' }
+        ];
+        let valid = true;
+        fields.forEach(({ id, err, msg }) => {
+          const input = document.getElementById(id);
+          const errEl = document.getElementById(err);
+          const isEmailInvalid = input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+          if (!input.value.trim() || isEmailInvalid) {
+            errEl.textContent = msg;
+            errEl.classList.remove('hidden');
+            input.setAttribute('aria-invalid', 'true');
+            valid = false;
+          } else {
+            errEl.classList.add('hidden');
+            input.removeAttribute('aria-invalid');
+          }
+        });
+        if (!valid) return;
+
+        const req = {
+          id: Date.now(),
+          ref: 'SKN-' + String(Date.now()).slice(-6),
+          name: document.getElementById('book-name').value.trim(),
+          email: document.getElementById('book-email').value.trim(),
+          phone: document.getElementById('book-phone').value.trim(),
+          treatment: document.getElementById('book-treatment').value,
+          date: document.getElementById('book-date').value,
+          time: document.getElementById('book-time').value,
+          message: document.getElementById('book-message').value.trim(),
+          status: 'Pending Clinic Confirmation'
+        };
+        const queue = getBookings();
+        queue.unshift(req);
+        saveBookings(queue);
+        renderAdminCount();
+
+        document.getElementById('conf-ref').textContent = req.ref;
+        document.getElementById('conf-name').textContent = req.name;
+        document.getElementById('conf-treatment').textContent = req.treatment;
+        document.getElementById('conf-datetime').textContent = `${req.date} · ${req.time}`;
+
+        form.classList.add('hidden');
+        document.getElementById('confirmation-view').classList.remove('hidden');
+        document.getElementById('confirmation-view').classList.add('flex');
+        document.getElementById('step-pill-1').className = 'px-3.5 py-1 rounded-full bg-champagne-beige text-on-surface-variant font-mono text-mono-sm';
+        document.getElementById('step-pill-2').className = 'px-3.5 py-1 rounded-full bg-deep-charcoal text-warm-ivory font-mono text-mono-sm';
+        form.reset();
+      });
+    });
+  </script>
+
+
+</body></html>
