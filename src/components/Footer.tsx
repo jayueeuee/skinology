@@ -2,6 +2,7 @@ import { ArrowUp } from 'lucide-react';
 import {
   buildWhatsAppBookingUrl,
   CLINIC_INFO,
+  IMAGES,
   type AppRoute,
 } from '../data/clinicData';
 
@@ -23,9 +24,16 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-warm-ivory/15">
           <div className="md:col-span-4 flex flex-col gap-3">
-            <span className="font-display text-headline-md tracking-wider text-pure-white">
-              SKINOLOGY
-            </span>
+            <div className="flex items-center gap-3">
+              <img
+                src={IMAGES.logo}
+                alt="SKINOLOGY logo"
+                className="w-11 h-11 rounded-full bg-pure-white p-1.5 object-contain shadow-sm shrink-0"
+              />
+              <span className="font-display text-headline-md tracking-wider text-pure-white">
+                SKINOLOGY
+              </span>
+            </div>
             <p className="font-label text-label-sm uppercase text-elegant-gold">
               {CLINIC_INFO.subtitle}
             </p>

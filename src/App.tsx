@@ -1,10 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   GALLERY_ITEMS,
-  loadBookings,
-  persistBookings,
   type AppRoute,
-  type BookingRequest,
   type EquipmentItem,
   type TreatmentItem,
 } from './data/clinicData';
@@ -12,7 +9,6 @@ import { CinematicIntro, GoldParticlesCanvas } from './components/Effects';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import {
-  AdminQueueModal,
   EquipmentLightboxModal,
   GalleryLightboxModal,
   LegalModal,
@@ -51,13 +47,9 @@ export default function App() {
   const [selectedTreatment, setSelectedTreatment] = useState<string>(
     initial.treatment,
   );
-  const [bookings, setBookings] = useState<BookingRequest[]>(() =>
-    loadBookings(),
-  );
 
   // Modal states
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [activeTreatmentModal, setActiveTreatmentModal] =
     useState<TreatmentItem | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -133,32 +125,6 @@ export default function App() {
     [syncUrl],
   );
 
-  const handleSubmitBooking = useCallback((req: BookingRequest) => {
-    setBookings((prev) => {
-      const next = [req, ...prev];
-      persistBookings(next);
-      return next;
-    });
-  }, []);
-
-  const handleConfirmBooking = useCallback((id: number) => {
-    setBookings((prev) => {
-      const next = prev.map((b) =>
-        b.id === id ? { ...b, status: 'Confirmed by Clinic' as const } : b,
-      );
-      persistBookings(next);
-      return next;
-    });
-  }, []);
-
-  const handleRemoveBooking = useCallback((id: number) => {
-    setBookings((prev) => {
-      const next = prev.filter((b) => b.id !== id);
-      persistBookings(next);
-      return next;
-    });
-  }, []);
-
   const handleStepLightbox = useCallback((dir: number) => {
     setLightboxIndex((prev) => {
       if (prev === null) return 0;
@@ -173,9 +139,7 @@ export default function App() {
 
       <Header
         activeRoute={route}
-        bookingCount={bookings.length}
         onNavigate={handleNavigate}
-        onOpenAdmin={() => setAdminModalOpen(true)}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
       />
 
@@ -187,8 +151,6 @@ export default function App() {
             onOpenTreatmentModal={setActiveTreatmentModal}
             onOpenGalleryLightbox={setLightboxIndex}
             onOpenEquipmentModal={setActiveEquipmentModal}
-            onOpenAdmin={() => setAdminModalOpen(true)}
-            onSubmitBooking={handleSubmitBooking}
             onNavigate={handleNavigate}
           />
         </main>
@@ -206,11 +168,7 @@ export default function App() {
       )}
 
       {route === 'booking' && (
-        <BookingPage
-          initialTreatment={selectedTreatment}
-          onSubmitBooking={handleSubmitBooking}
-          onOpenAdmin={() => setAdminModalOpen(true)}
-        />
+        <BookingPage initialTreatment={selectedTreatment} />
       )}
 
       <Footer onNavigate={handleNavigate} onOpenLegal={setLegalTitle} />
@@ -220,7 +178,6 @@ export default function App() {
         activeRoute={route}
         onClose={() => setMobileMenuOpen(false)}
         onNavigate={handleNavigate}
-        onOpenAdmin={() => setAdminModalOpen(true)}
       />
 
       <TreatmentDetailModal
@@ -247,14 +204,6 @@ export default function App() {
       <EquipmentLightboxModal
         item={activeEquipmentModal}
         onClose={() => setActiveEquipmentModal(null)}
-      />
-
-      <AdminQueueModal
-        isOpen={adminModalOpen}
-        bookings={bookings}
-        onClose={() => setAdminModalOpen(false)}
-        onConfirmBooking={handleConfirmBooking}
-        onRemoveBooking={handleRemoveBooking}
       />
 
       <LegalModal title={legalTitle} onClose={() => setLegalTitle(null)} />

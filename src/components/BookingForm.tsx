@@ -1,8 +1,16 @@
 import { useEffect, useState } from 'react';
-import { CalendarCheck, MessageCircle } from 'lucide-react';
 import {
+  CalendarCheck,
+  Check,
+  Copy,
+  Mail,
+  MessageCircle,
+} from 'lucide-react';
+import {
+  buildEmailBookingUrl,
   buildWhatsAppBookingUrl,
   CLINIC_INFO,
+  formatBookingEmailText,
   TIME_SLOTS,
   TREATMENTS,
   type BookingRequest,
@@ -10,7 +18,7 @@ import {
 
 interface BookingFormProps {
   initialTreatment?: string;
-  onSubmitBooking: (req: BookingRequest) => void;
+  onSubmitBooking?: (req: BookingRequest) => void;
   showInlineStatus?: boolean;
 }
 
@@ -39,6 +47,7 @@ export function BookingForm({
   const [lastSubmitted, setLastSubmitted] = useState<BookingRequest | null>(
     null,
   );
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (initialTreatment) {
@@ -81,8 +90,18 @@ export function BookingForm({
       status: 'Pending Clinic Confirmation',
     };
 
-    onSubmitBooking(request);
+    // Launch the visitor's default email client pre-addressed to the clinic email
+    const emailUrl = buildEmailBookingUrl(request);
+    const link = document.createElement('a');
+    link.href = emailUrl;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    onSubmitBooking?.(request);
     setLastSubmitted(request);
+    setCopied(false);
     setName('');
     setEmail('');
     setPhone('');
@@ -91,6 +110,19 @@ export function BookingForm({
     setTime('');
     setMessage('');
     setErrors({});
+  };
+
+  const handleCopySummary = async () => {
+    if (!lastSubmitted) return;
+    try {
+      await navigator.clipboard.writeText(
+        formatBookingEmailText(lastSubmitted),
+      );
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard API unavailable
+    }
   };
 
   const whatsappHref = buildWhatsAppBookingUrl({
@@ -325,17 +357,45 @@ export function BookingForm({
         {showInlineStatus && lastSubmitted && (
           <div
             id="booking-status"
-            className="rounded-lg p-4 bg-success-container text-on-success-container border border-success/30"
+            className="rounded-lg p-5 bg-success-container text-on-success-container border border-success/30 flex flex-col gap-3"
           >
-            <p className="font-headline text-title-md">
-              Request Received — Pending Clinic Confirmation
-            </p>
-            <p className="font-body text-body-md mt-1">
-              Thank you, {lastSubmitted.name}. Your request for{' '}
-              {lastSubmitted.treatment} on {lastSubmitted.date} at{' '}
-              {lastSubmitted.time} has been saved to the clinic queue for
-              review.
-            </p>
+            <div>
+              <p className="font-headline text-title-md">
+                Appointment Request Prepared for Email ({lastSubmitted.ref})
+              </p>
+              <p className="font-body text-body-md mt-1">
+                Thank you, {lastSubmitted.name}. Your request for{' '}
+                {lastSubmitted.treatment} on {lastSubmitted.date} at{' '}
+                {lastSubmitted.time} is ready to send to{' '}
+                <span className="font-medium">{CLINIC_INFO.email}</span>.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={buildEmailBookingUrl(lastSubmitted)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-success text-on-success font-label text-label-sm uppercase hover:opacity-90 whitespace-nowrap"
+              >
+                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Open Email App</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-success/40 bg-pure-white/70 text-on-success-container font-label text-label-sm uppercase hover:bg-pure-white cursor-pointer whitespace-nowrap"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copy Details</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         )}
       </div>

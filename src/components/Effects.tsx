@@ -156,7 +156,12 @@ export function CinematicIntro({ onComplete }: { onComplete?: () => void }) {
             className="w-full h-full object-cover"
           />
         </div>
-        <div ref={brandRef} className="relative flex flex-col items-center gap-2">
+        <div ref={brandRef} className="relative flex flex-col items-center gap-2.5">
+          <img
+            src={IMAGES.logo}
+            alt=""
+            className="w-12 h-12 rounded-full bg-pure-white p-1.5 object-contain border border-outline-variant/60 shadow-sm"
+          />
           <span className="font-display text-headline-lg-mobile md:text-headline-lg tracking-widest text-deep-charcoal">
             SKINOLOGY
           </span>

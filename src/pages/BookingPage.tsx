@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { CheckCircle2, MessageCircle } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Mail, MessageCircle } from 'lucide-react';
 import {
+  buildEmailBookingUrl,
   buildWhatsAppBookingUrl,
   CLINIC_INFO,
+  formatBookingEmailText,
   IMAGES,
   type BookingRequest,
 } from '../data/clinicData';
@@ -11,21 +13,29 @@ import { BookingForm } from '../components/BookingForm';
 
 interface BookingPageProps {
   initialTreatment: string;
-  onSubmitBooking: (req: BookingRequest) => void;
-  onOpenAdmin: () => void;
 }
 
-export function BookingPage({
-  initialTreatment,
-  onSubmitBooking,
-  onOpenAdmin,
-}: BookingPageProps) {
+export function BookingPage({ initialTreatment }: BookingPageProps) {
   const [confirmedRequest, setConfirmedRequest] =
     useState<BookingRequest | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const handleBookingSuccess = (req: BookingRequest) => {
-    onSubmitBooking(req);
     setConfirmedRequest(req);
+    setCopied(false);
+  };
+
+  const handleCopySummary = async () => {
+    if (!confirmedRequest) return;
+    try {
+      await navigator.clipboard.writeText(
+        formatBookingEmailText(confirmedRequest),
+      );
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Ignore clipboard failure
+    }
   };
 
   const isConfirmed = Boolean(confirmedRequest);
@@ -38,6 +48,10 @@ export function BookingPage({
         message: confirmedRequest.message,
       })
     : buildWhatsAppBookingUrl({ treatment: initialTreatment });
+
+  const confirmedEmailUrl = confirmedRequest
+    ? buildEmailBookingUrl(confirmedRequest)
+    : `mailto:${CLINIC_INFO.email}`;
 
   return (
     <main
@@ -66,7 +80,7 @@ export function BookingPage({
                   : 'bg-champagne-beige text-on-surface-variant'
               }`}
             >
-              02 · Confirmation
+              02 · Email Confirmation
             </span>
           </div>
 
@@ -74,9 +88,9 @@ export function BookingPage({
             Book an Appointment
           </h1>
           <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-            Select your preferred service and schedule below, or book directly
-            through WhatsApp. Our clinic desk reviews every request and confirms
-            your slot personally.
+            Select your preferred service and schedule below. Submitting opens a
+            pre-filled email directly to our clinic inbox, or you can message us
+            on WhatsApp for immediate confirmation.
           </p>
 
           <div className="rounded-xl overflow-hidden border border-outline-variant/50 shadow-sm bg-surface-container-lowest">
@@ -149,19 +163,25 @@ export function BookingPage({
                 </span>
                 <div>
                   <span className="font-label text-label-sm uppercase text-primary">
-                    Request Submitted
+                    Ready to Send via Email
                   </span>
                   <h2 className="font-headline text-headline-md text-deep-charcoal">
-                    Pending Clinic Confirmation
+                    Appointment Request Prepared
                   </h2>
                 </div>
               </div>
 
               <p className="font-body text-body-md text-on-surface-variant">
-                Thank you. Your appointment request has been recorded. Our
-                clinic coordinator will contact you to confirm your final
-                appointment slot, or you can send your reference directly on
-                WhatsApp for faster confirmation.
+                Thank you. Your appointment details have been prepared to send
+                to{' '}
+                <a
+                  href={confirmedEmailUrl}
+                  className="text-primary underline underline-offset-4 font-medium"
+                >
+                  {CLINIC_INFO.email}
+                </a>
+                . If your email app did not open automatically, use the button
+                below or send directly via WhatsApp.
               </p>
 
               <div className="rounded-lg bg-warm-ivory border border-outline-variant/60 p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -213,27 +233,44 @@ export function BookingPage({
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
+                  href={confirmedEmailUrl}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase hover:opacity-90 whitespace-nowrap"
+                >
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  <span>Open Email App</span>
+                </a>
+                <a
                   href={confirmedWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-success text-on-success font-label text-label-sm uppercase hover:opacity-90 whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>Confirm via WhatsApp</span>
+                  <span>Send via WhatsApp</span>
                 </a>
                 <button
                   type="button"
-                  onClick={() => setConfirmedRequest(null)}
-                  className="px-6 py-3 rounded-full border border-deep-charcoal text-deep-charcoal font-label text-label-sm uppercase hover:bg-champagne-beige cursor-pointer whitespace-nowrap"
+                  onClick={handleCopySummary}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-outline-variant text-deep-charcoal font-label text-label-sm uppercase hover:bg-champagne-beige cursor-pointer whitespace-nowrap"
                 >
-                  Submit Another Request
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-success" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                      <span>Copy Details</span>
+                    </>
+                  )}
                 </button>
                 <button
                   type="button"
-                  onClick={onOpenAdmin}
-                  className="px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase hover:opacity-90 cursor-pointer whitespace-nowrap"
+                  onClick={() => setConfirmedRequest(null)}
+                  className="px-5 py-3 rounded-full border border-deep-charcoal text-deep-charcoal font-label text-label-sm uppercase hover:bg-champagne-beige cursor-pointer whitespace-nowrap"
                 >
-                  View Clinic Admin Queue
+                  New Request
                 </button>
               </div>
             </div>

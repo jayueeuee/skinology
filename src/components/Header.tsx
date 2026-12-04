@@ -1,19 +1,15 @@
-import { ClipboardList, Menu } from 'lucide-react';
-import type { AppRoute } from '../data/clinicData';
+import { Menu } from 'lucide-react';
+import { IMAGES, type AppRoute } from '../data/clinicData';
 
 interface HeaderProps {
   activeRoute: AppRoute;
-  bookingCount: number;
   onNavigate: (route: AppRoute, sectionId?: string) => void;
-  onOpenAdmin: () => void;
   onOpenMobileMenu: () => void;
 }
 
 export function Header({
   activeRoute,
-  bookingCount,
   onNavigate,
-  onOpenAdmin,
   onOpenMobileMenu,
 }: HeaderProps) {
   return (
@@ -24,7 +20,7 @@ export function Header({
       <div className="max-w-7xl mx-auto px-5 md:px-10 py-4">
         <nav
           aria-label="Primary Navigation"
-          className="glass-nav rounded-full border border-outline-variant/50 px-5 md:px-7 py-3 flex items-center justify-between gap-4 shadow-sm"
+          className="glass-nav rounded-full border border-outline-variant/50 px-5 md:px-7 py-2.5 flex items-center justify-between gap-4 shadow-sm"
         >
           <a
             href="#hero"
@@ -34,9 +30,10 @@ export function Header({
             }}
             className="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-full shrink-0"
           >
-            <span
-              className="w-2 h-2 rounded-full bg-elegant-gold shrink-0"
-              aria-hidden="true"
+            <img
+              src={IMAGES.logo}
+              alt="SKINOLOGY logo"
+              className="w-9 h-9 rounded-full bg-pure-white p-1 object-contain border border-outline-variant/60 shadow-xs shrink-0"
             />
             <span className="font-display text-title-lg tracking-wider text-deep-charcoal whitespace-nowrap">
               SKINOLOGY
@@ -107,26 +104,6 @@ export function Header({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              id="open-admin-btn"
-              type="button"
-              onClick={onOpenAdmin}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-outline-variant text-deep-charcoal hover:bg-champagne-beige transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              title="Clinic Administrator Booking Queue"
-            >
-              <ClipboardList
-                className="w-4 h-4 text-primary"
-                aria-hidden="true"
-              />
-              <span className="font-label text-label-sm uppercase">Admin</span>
-              <span
-                id="admin-count-badge"
-                className="font-mono text-mono-sm text-primary tabular-nums"
-              >
-                {bookingCount}
-              </span>
-            </button>
-
             <button
               type="button"
               onClick={() => onNavigate('booking')}

@@ -5,7 +5,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
-  ClipboardList,
   Clock,
   Cpu,
   Globe,
@@ -34,7 +33,6 @@ import {
   TREATMENTS,
   WHY_CHOOSE_ITEMS,
   type AppRoute,
-  type BookingRequest,
   type EquipmentItem,
   type TreatmentCategory,
   type TreatmentItem,
@@ -51,8 +49,6 @@ interface HomePageProps {
   onOpenTreatmentModal: (treatment: TreatmentItem) => void;
   onOpenGalleryLightbox: (index: number) => void;
   onOpenEquipmentModal: (item: EquipmentItem) => void;
-  onOpenAdmin: () => void;
-  onSubmitBooking: (req: BookingRequest) => void;
   onNavigate: (route: AppRoute, sectionId?: string) => void;
 }
 
@@ -70,8 +66,6 @@ export function HomePage({
   onOpenTreatmentModal,
   onOpenGalleryLightbox,
   onOpenEquipmentModal,
-  onOpenAdmin,
-  onSubmitBooking,
   onNavigate,
 }: HomePageProps) {
   const [filter, setFilter] = useState<TreatmentCategory>('all');
@@ -201,10 +195,11 @@ export function HomePage({
         {/* Hero Foreground Content */}
         <div className="relative z-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 flex flex-col gap-5">
-            <div className="inline-flex items-center gap-2.5 self-start px-4 py-1.5 rounded-full bg-deep-charcoal/80 border border-warm-ivory/30 backdrop-blur-md">
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-elegant-gold"
-                aria-hidden="true"
+            <div className="inline-flex items-center gap-3 self-start px-4 py-1.5 rounded-full bg-deep-charcoal/80 border border-warm-ivory/30 backdrop-blur-md">
+              <img
+                src={IMAGES.logo}
+                alt="SKINOLOGY emblem"
+                className="w-6 h-6 rounded-full bg-pure-white p-0.5 object-contain shrink-0"
               />
               <span className="font-label text-label-sm uppercase text-warm-ivory">
                 {CLINIC_INFO.subtitle}
@@ -841,24 +836,21 @@ export function HomePage({
                   aria-hidden="true"
                 />
                 <span className="font-body text-body-md text-deep-charcoal">
-                  Email: {CLINIC_INFO.email}
+                  Email:{' '}
+                  <a
+                    href={`mailto:${CLINIC_INFO.email}`}
+                    className="text-primary underline underline-offset-4"
+                  >
+                    {CLINIC_INFO.email}
+                  </a>
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="mt-1 self-start inline-flex items-center gap-2 font-label text-label-sm uppercase text-primary underline underline-offset-4 cursor-pointer"
-              >
-                <ClipboardList className="w-4 h-4" aria-hidden="true" />
-                <span>Open Clinic Admin Request Queue</span>
-              </button>
             </div>
           </div>
 
           <div className="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 md:p-10 border border-outline-variant/50 shadow-lg">
             <BookingForm
               initialTreatment={selectedTreatment}
-              onSubmitBooking={onSubmitBooking}
               showInlineStatus
             />
           </div>
@@ -954,9 +946,14 @@ export function HomePage({
                     <p className="font-label text-label-sm uppercase text-on-surface-variant">
                       Clinic Location
                     </p>
-                    <p className="font-body text-body-md text-deep-charcoal">
+                    <a
+                      href={CLINIC_INFO.mapsDirectionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-body text-body-md text-deep-charcoal underline underline-offset-4 hover:text-primary"
+                    >
                       {CLINIC_INFO.locationFull}
-                    </p>
+                    </a>
                   </div>
                 </div>
 
@@ -1082,19 +1079,26 @@ export function HomePage({
 
           <div className="lg:col-span-7 rounded-xl overflow-hidden border border-outline-variant/50 shadow-md bg-champagne-beige flex flex-col justify-between min-h-[400px]">
             <iframe
-              title="SKINOLOGY Clinic Location Map — B.G. Vikhe Patil Plaza, Chitralay Chauk, Loni, Maharashtra, India"
+              title="SKINOLOGY Clinic Location Map — B.G. Vikhe Patil Plaza"
               src={CLINIC_INFO.mapsEmbedUrl}
               loading="lazy"
               className="w-full flex-1 min-h-[320px] border-0"
             />
             <div className="bg-surface-container-lowest px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant/40">
-              <div>
-                <p className="font-headline text-title-md text-deep-charcoal">
-                  SKINOLOGY — Advanced Aesthetics &amp; Cosmetology Centre
-                </p>
-                <p className="font-body text-body-md text-on-surface-variant">
-                  {CLINIC_INFO.locationFull}
-                </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src={IMAGES.logo}
+                  alt="SKINOLOGY logo"
+                  className="w-10 h-10 rounded-full bg-pure-white p-1 object-contain border border-outline-variant/60 shrink-0"
+                />
+                <div>
+                  <p className="font-headline text-title-md text-deep-charcoal">
+                    SKINOLOGY — Advanced Aesthetics &amp; Cosmetology Centre
+                  </p>
+                  <p className="font-body text-body-md text-on-surface-variant">
+                    {CLINIC_INFO.locationFull}
+                  </p>
+                </div>
               </div>
               <a
                 href={CLINIC_INFO.mapsDirectionsUrl}
@@ -1102,7 +1106,7 @@ export function HomePage({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-deep-charcoal text-warm-ivory font-label text-label-sm uppercase hover:opacity-90 whitespace-nowrap"
               >
-                <span>Get Directions</span>
+                <span>Open in Google Maps</span>
                 <Navigation className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>

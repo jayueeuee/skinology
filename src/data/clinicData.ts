@@ -65,6 +65,7 @@ export interface LegalSection {
 }
 
 export const IMAGES = {
+  logo: '/assets/aistudio/image_19685359.png',
   doctorPortrait: '/assets/aistudio/Screenshot_2026-12-04_231819_b5465eec.png',
   heroBg:
     'https://lh3.googleusercontent.com/aida/ALJJyrChfUiKV3CdlAibpYgwKItt4wjQQeQYdp0dpgZpOwe3ua66gROCY0g73w3FrswSolvT_FIc6BOjdfYwQnyL8lPIzxlmLw1sz1cWNGXk9yMU09sHRyqXDhm4jjqdOyHM3DbkFe_mdm6H5BkzteYROYXyF06Ew9IWXEOoTD947HOyz5jV_96yEN1sohf9xNotzs0JBRFVCTv1OklEW25n04a8hSP16jeZZ6ER_rCnOn4iq-BMU_W8lNPKs2fe',
@@ -313,8 +314,8 @@ export const REVIEW_SLOTS = [
   },
 ];
 
-const LONI_MAP_QUERY =
-  'B.G. Vikhe Patil Plaza, Chitralay Chauk, Loni, Maharashtra, India';
+const CLINIC_COORDS = '19.57822906459013,74.47130310009375';
+const CLINIC_MAPS_SHORTLINK = 'https://maps.app.goo.gl/W7njapUCaqYavSfy5';
 
 export const CLINIC_INFO = {
   fullName: 'SKINOLOGY — Advanced Aesthetics & Cosmetology Centre',
@@ -329,13 +330,12 @@ export const CLINIC_INFO = {
   whatsappDisplay: '8055195567',
   instagramHandle: '@_skinologyaesthetics',
   instagramUrl: 'https://instagram.com/_skinologyaesthetics',
-  locationShort: 'B.G. Vikhe Patil Plaza, Chitralay Chauk, Loni',
-  locationFull:
-    'B.G. Vikhe Patil Plaza, Chitralay Chauk, Loni, Maharashtra, India',
+  locationShort: 'B.G. Vikhe Patil Plaza',
+  locationFull: 'B.G. Vikhe Patil Plaza',
   hours: 'Monday – Saturday · 10:00 AM – 7:00 PM',
-  mapsSearchUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(LONI_MAP_QUERY)}`,
-  mapsDirectionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(LONI_MAP_QUERY)}`,
-  mapsEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(LONI_MAP_QUERY)}&t=&z=16&ie=UTF8&iwloc=&output=embed`,
+  mapsSearchUrl: CLINIC_MAPS_SHORTLINK,
+  mapsDirectionsUrl: CLINIC_MAPS_SHORTLINK,
+  mapsEmbedUrl: `https://maps.google.com/maps?q=${CLINIC_COORDS}&t=&z=17&ie=UTF8&iwloc=&output=embed`,
 };
 
 export function buildWhatsAppBookingUrl(params?: {
@@ -361,6 +361,36 @@ export function buildWhatsAppBookingUrl(params?: {
   )}`;
 }
 
+export function formatBookingEmailText(req: BookingRequest): string {
+  const lines = [
+    'New Appointment Request — SKINOLOGY Advanced Aesthetics & Cosmetology Centre',
+    '------------------------------------------------------------',
+    `Reference ID: ${req.ref}`,
+    `Client Name: ${req.name}`,
+    `Email Address: ${req.email}`,
+    `Contact Number: ${req.phone}`,
+    `Preferred Service: ${req.treatment}`,
+    `Preferred Date: ${req.date}`,
+    `Preferred Time: ${req.time}`,
+  ];
+  if (req.message) {
+    lines.push(`Additional Message: ${req.message}`);
+  }
+  lines.push(
+    '------------------------------------------------------------',
+    `Clinic Address: ${CLINIC_INFO.locationFull}`,
+  );
+  return lines.join('\n');
+}
+
+export function buildEmailBookingUrl(req: BookingRequest): string {
+  const subject = `SKINOLOGY Appointment Request (${req.ref}) — ${req.treatment} — ${req.name}`;
+  const body = formatBookingEmailText(req);
+  return `mailto:${CLINIC_INFO.email}?subject=${encodeURIComponent(
+    subject,
+  )}&body=${encodeURIComponent(body)}`;
+}
+
 export const LEGAL_CONTENT: Record<
   'Privacy Policy' | 'Terms and Conditions',
   { lastUpdated: string; intro: string; sections: LegalSection[] }
@@ -368,7 +398,7 @@ export const LEGAL_CONTENT: Record<
   'Privacy Policy': {
     lastUpdated: 'Effective May 2026',
     intro:
-      'SKINOLOGY Advanced Aesthetics & Cosmetology Centre (B.G. Vikhe Patil Plaza, Chitralay Chauk, Loni, Maharashtra) respects your privacy and safeguards every personal and clinical detail you share with us.',
+      'SKINOLOGY Advanced Aesthetics & Cosmetology Centre (B.G. Vikhe Patil Plaza) respects your privacy and safeguards every personal and clinical detail you share with us.',
     sections: [
       {
         heading: '1. Information We Collect',
@@ -383,8 +413,8 @@ export const LEGAL_CONTENT: Record<
         body: 'Consultation records and treatment histories are maintained strictly for clinical continuity. Before-and-after clinical photographs are taken only for medical progress tracking and are never used for educational or social media display without your explicit written consent.',
       },
       {
-        heading: '4. Data Sharing & Browser Storage',
-        body: 'SKINOLOGY never sells, rents, or trades client contact information to third parties. Appointment requests submitted on this website are stored locally in your browser session for reference until confirmed directly by our clinic desk via phone or WhatsApp.',
+        heading: '4. Data Sharing & Direct Communication',
+        body: 'SKINOLOGY never sells, rents, or trades client contact information to third parties. Appointment requests are transmitted directly to our clinic email (jayrahane3115@gmail.com) or WhatsApp desk (+91 80551 95567) solely for scheduling and clinical coordination.',
       },
       {
         heading: '5. Your Rights & Contact',
@@ -395,7 +425,7 @@ export const LEGAL_CONTENT: Record<
   'Terms and Conditions': {
     lastUpdated: 'Effective May 2026',
     intro:
-      'By scheduling a consultation or visiting SKINOLOGY Advanced Aesthetics & Cosmetology Centre at B.G. Vikhe Patil Plaza, Chitralay Chauk, Loni, you agree to the following clinic guidelines and service terms.',
+      'By scheduling a consultation or visiting SKINOLOGY Advanced Aesthetics & Cosmetology Centre at B.G. Vikhe Patil Plaza, you agree to the following clinic guidelines and service terms.',
     sections: [
       {
         heading: '1. Ladies-Only Clinic Policy',
@@ -407,7 +437,7 @@ export const LEGAL_CONTENT: Record<
       },
       {
         heading: '3. Appointment Requests, Rescheduling & Cancellations',
-        body: 'Online and WhatsApp booking requests remain pending until confirmed by our clinic coordinator. If you need to reschedule or cancel a confirmed slot, please inform us via WhatsApp (+91 80551 95567) at least 12 hours in advance so we can accommodate other clients.',
+        body: 'Online, email, and WhatsApp booking requests remain pending until confirmed by our clinic coordinator. If you need to reschedule or cancel a confirmed slot, please inform us via WhatsApp (+91 80551 95567) at least 12 hours in advance so we can accommodate other clients.',
       },
       {
         heading: '4. Individual Results & Medical Disclosure',
@@ -420,24 +450,3 @@ export const LEGAL_CONTENT: Record<
     ],
   },
 };
-
-const STORAGE_KEY = 'skinology_bookings';
-
-export function loadBookings(): BookingRequest[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-export function persistBookings(list: BookingRequest[]): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-  } catch {
-    // Ignore storage quota errors
-  }
-}
