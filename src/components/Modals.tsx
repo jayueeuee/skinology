@@ -2,12 +2,12 @@ import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import {
   GALLERY_ITEMS,
-  IMAGES,
   LEGAL_CONTENT,
   type AppRoute,
   type EquipmentItem,
   type TreatmentItem,
 } from '../data/clinicData';
+import { BrandIcon } from './BrandIcon';
 import { ImageWithFallback } from './ImageWithFallback';
 
 function useDialogSync(
@@ -69,11 +69,7 @@ export function MobileDrawer({
     >
       <header className="flex items-center justify-between pb-5 border-b border-outline-variant/50">
         <div className="flex items-center gap-2.5">
-          <img
-            src={IMAGES.logo}
-            alt="SKINOLOGY logo"
-            className="w-8 h-8 rounded-full bg-pure-white p-1 object-contain border border-outline-variant/60 shrink-0"
-          />
+          <BrandIcon size="sm" alt="SKINOLOGY icon" />
           <h2
             id="mobile-drawer-title"
             className="font-display text-title-lg text-deep-charcoal"

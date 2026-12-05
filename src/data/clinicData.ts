@@ -314,8 +314,8 @@ export const REVIEW_SLOTS = [
   },
 ];
 
-const CLINIC_COORDS = '19.57822906459013,74.47130310009375';
-const CLINIC_MAPS_SHORTLINK = 'https://maps.app.goo.gl/W7njapUCaqYavSfy5';
+const CLINIC_COORDS = '19.5782406,74.4714309';
+const CLINIC_MAPS_SHORTLINK = 'https://maps.app.goo.gl/4txqNRnfqrBqCLVz6';
 
 export const CLINIC_INFO = {
   fullName: 'SKINOLOGY — Advanced Aesthetics & Cosmetology Centre',

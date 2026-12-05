@@ -37,6 +37,7 @@ import {
   type TreatmentCategory,
   type TreatmentItem,
 } from '../data/clinicData';
+import { BrandIcon } from '../components/BrandIcon';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { TiltCard } from '../components/TiltCard';
 import { BookingForm } from '../components/BookingForm';
@@ -196,11 +197,7 @@ export function HomePage({
         <div className="relative z-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 flex flex-col gap-5">
             <div className="inline-flex items-center gap-3 self-start px-4 py-1.5 rounded-full bg-deep-charcoal/80 border border-warm-ivory/30 backdrop-blur-md">
-              <img
-                src={IMAGES.logo}
-                alt="SKINOLOGY emblem"
-                className="w-6 h-6 rounded-full bg-pure-white p-0.5 object-contain shrink-0"
-              />
+              <BrandIcon size="sm" alt="SKINOLOGY icon" className="border-warm-ivory/40" />
               <span className="font-label text-label-sm uppercase text-warm-ivory">
                 {CLINIC_INFO.subtitle}
               </span>
@@ -1086,11 +1083,7 @@ export function HomePage({
             />
             <div className="bg-surface-container-lowest px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant/40">
               <div className="flex items-center gap-3">
-                <img
-                  src={IMAGES.logo}
-                  alt="SKINOLOGY logo"
-                  className="w-10 h-10 rounded-full bg-pure-white p-1 object-contain border border-outline-variant/60 shrink-0"
-                />
+                <BrandIcon size="lg" alt="SKINOLOGY icon" />
                 <div>
                   <p className="font-headline text-title-md text-deep-charcoal">
                     SKINOLOGY — Advanced Aesthetics &amp; Cosmetology Centre

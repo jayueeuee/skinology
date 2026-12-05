@@ -1,5 +1,6 @@
 import { Menu } from 'lucide-react';
-import { IMAGES, type AppRoute } from '../data/clinicData';
+import { type AppRoute } from '../data/clinicData';
+import { BrandIcon } from './BrandIcon';
 
 interface HeaderProps {
   activeRoute: AppRoute;
@@ -30,11 +31,7 @@ export function Header({
             }}
             className="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-full shrink-0"
           >
-            <img
-              src={IMAGES.logo}
-              alt="SKINOLOGY logo"
-              className="w-9 h-9 rounded-full bg-pure-white p-1 object-contain border border-outline-variant/60 shadow-xs shrink-0"
-            />
+            <BrandIcon size="md" alt="SKINOLOGY icon" />
             <span className="font-display text-title-lg tracking-wider text-deep-charcoal whitespace-nowrap">
               SKINOLOGY
             </span>

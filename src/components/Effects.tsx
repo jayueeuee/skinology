@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { IMAGES } from '../data/clinicData';
+import { BrandIcon } from './BrandIcon';
 
 export function GoldParticlesCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -157,11 +158,7 @@ export function CinematicIntro({ onComplete }: { onComplete?: () => void }) {
           />
         </div>
         <div ref={brandRef} className="relative flex flex-col items-center gap-2.5">
-          <img
-            src={IMAGES.logo}
-            alt=""
-            className="w-12 h-12 rounded-full bg-pure-white p-1.5 object-contain border border-outline-variant/60 shadow-sm"
-          />
+          <BrandIcon size="xl" alt="" className="shadow-md" />
           <span className="font-display text-headline-lg-mobile md:text-headline-lg tracking-widest text-deep-charcoal">
             SKINOLOGY
           </span>

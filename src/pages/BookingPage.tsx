@@ -8,6 +8,7 @@ import {
   IMAGES,
   type BookingRequest,
 } from '../data/clinicData';
+import { BrandIcon } from '../components/BrandIcon';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { BookingForm } from '../components/BookingForm';
 
@@ -102,6 +103,17 @@ export function BookingPage({ initialTreatment }: BookingPageProps) {
               />
             </div>
             <div className="p-5 flex flex-col gap-2">
+              <div className="flex items-center gap-3 pb-2 mb-1 border-b border-outline-variant/35">
+                <BrandIcon size="sm" alt="SKINOLOGY icon" />
+                <div>
+                  <p className="font-display text-title-md text-deep-charcoal leading-tight">
+                    SKINOLOGY
+                  </p>
+                  <p className="font-label text-label-sm uppercase text-primary">
+                    {CLINIC_INFO.subtitle}
+                  </p>
+                </div>
+              </div>
               <p className="font-body text-body-md text-deep-charcoal">
                 WhatsApp:{' '}
                 <a
