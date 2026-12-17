@@ -156,7 +156,7 @@ export function BookingForm({
           }}
           aria-invalid={errors.name ? 'true' : undefined}
           placeholder="Your full name"
-          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-base md:text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
         />
         {errors.name && (
           <span role="alert" className="font-body text-body-md text-error">
@@ -181,7 +181,7 @@ export function BookingForm({
           }}
           aria-invalid={errors.email ? 'true' : undefined}
           placeholder="you@example.com"
-          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-base md:text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
         />
         {errors.email && (
           <span role="alert" className="font-body text-body-md text-error">
@@ -207,7 +207,7 @@ export function BookingForm({
           }}
           aria-invalid={errors.phone ? 'true' : undefined}
           placeholder="+91 80551 95567"
-          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-base md:text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
         />
         {errors.phone && (
           <span role="alert" className="font-body text-body-md text-error">
@@ -231,7 +231,7 @@ export function BookingForm({
               setErrors((prev) => ({ ...prev, treatment: undefined }));
           }}
           aria-invalid={errors.treatment ? 'true' : undefined}
-          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-base md:text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
         >
           <option value="">Select a clinic service</option>
           {TREATMENTS.map((t) => (
@@ -262,7 +262,7 @@ export function BookingForm({
             if (errors.date) setErrors((prev) => ({ ...prev, date: undefined }));
           }}
           aria-invalid={errors.date ? 'true' : undefined}
-          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-base md:text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
         />
         {errors.date && (
           <span role="alert" className="font-body text-body-md text-error">
@@ -285,7 +285,7 @@ export function BookingForm({
             if (errors.time) setErrors((prev) => ({ ...prev, time: undefined }));
           }}
           aria-invalid={errors.time ? 'true' : undefined}
-          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-base md:text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
         >
           <option value="">Select preferred slot</option>
           {TIME_SLOTS.map((slot) => (
@@ -312,7 +312,7 @@ export function BookingForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share any skin or hair concerns, or preferred callback notes..."
-          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="w-full rounded px-4 py-3 bg-warm-ivory/60 border border-outline-variant text-base md:text-body-md text-deep-charcoal focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
         />
       </label>
 

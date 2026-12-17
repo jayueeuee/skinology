@@ -14,9 +14,9 @@ export function EquipmentPage({ onOpenEquipmentModal }: EquipmentPageProps) {
   return (
     <main
       id="machines-showcase"
-      className="pt-32 pb-24 px-5 md:px-10 max-w-7xl mx-auto w-full relative z-20"
+      className="pt-24 md:pt-32 pb-16 md:pb-24 px-4 sm:px-5 md:px-10 max-w-7xl mx-auto w-full relative z-20"
     >
-      <div className="flex flex-col gap-3 max-w-2xl mb-12">
+      <div className="flex flex-col gap-3 max-w-2xl mb-8 md:mb-12">
         <span className="font-label text-label-lg uppercase text-primary">
           Clinic Infrastructure
         </span>

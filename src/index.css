@@ -204,6 +204,39 @@ body {
   }
 }
 
+@keyframes balloonFloatA {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg) scale(1.03);
+  }
+}
+
+@keyframes balloonFloatB {
+  0%, 100% {
+    transform: translateY(-3px) rotate(2deg) scale(1);
+  }
+  50% {
+    transform: translateY(6px) rotate(-2deg) scale(1.03);
+  }
+}
+
+@keyframes balloonHalo {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
 .animate-float-a {
   animation: floatSlow 7s ease-in-out infinite;
 }
@@ -216,10 +249,33 @@ body {
   animation: pulseScroll 2s ease-in-out infinite;
 }
 
+.animate-balloon-a {
+  animation: balloonFloatA 3.8s ease-in-out infinite;
+}
+
+.animate-balloon-b {
+  animation: balloonFloatB 4.2s ease-in-out infinite;
+}
+
+.animate-balloon-halo {
+  animation: balloonHalo 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-a,
   .animate-float-b,
-  .animate-scroll-dot {
+  .animate-scroll-dot,
+  .animate-balloon-a,
+  .animate-balloon-b,
+  .animate-balloon-halo {
     animation: none !important;
   }
   * {

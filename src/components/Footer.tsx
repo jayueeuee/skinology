@@ -20,7 +20,7 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
   };
 
   return (
-    <footer className="bg-deep-charcoal text-warm-ivory pt-16 pb-10 px-5 md:px-10 relative z-20">
+    <footer className="bg-deep-charcoal text-warm-ivory pt-14 md:pt-16 pb-36 md:pb-10 px-4 sm:px-5 md:px-10 relative z-20">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-warm-ivory/15">
           <div className="md:col-span-4 flex flex-col gap-3">

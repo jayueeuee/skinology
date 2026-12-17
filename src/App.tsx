@@ -8,6 +8,7 @@ import {
 import { CinematicIntro, GoldParticlesCanvas } from './components/Effects';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { FloatingContactBalloons } from './components/FloatingContactBalloons';
 import {
   EquipmentLightboxModal,
   GalleryLightboxModal,
@@ -172,6 +173,8 @@ export default function App() {
       )}
 
       <Footer onNavigate={handleNavigate} onOpenLegal={setLegalTitle} />
+
+      <FloatingContactBalloons />
 
       <MobileDrawer
         isOpen={mobileMenuOpen}

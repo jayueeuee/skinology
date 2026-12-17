@@ -34,9 +34,9 @@ export function TreatmentsPage({
   return (
     <main
       id="treatments-showcase"
-      className="pt-32 pb-24 px-5 md:px-10 max-w-7xl mx-auto w-full relative z-20"
+      className="pt-24 md:pt-32 pb-16 md:pb-24 px-4 sm:px-5 md:px-10 max-w-7xl mx-auto w-full relative z-20"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-12">
         <div className="flex flex-col gap-3 max-w-2xl">
           <span className="font-label text-label-lg uppercase text-primary">
             Curated Clinical Care
@@ -52,7 +52,7 @@ export function TreatmentsPage({
         </div>
 
         <div
-          className="flex flex-wrap gap-2"
+          className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1 sm:pb-0 -mx-1 px-1"
           role="tablist"
           aria-label="Service Categories"
         >

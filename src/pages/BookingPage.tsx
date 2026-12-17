@@ -57,7 +57,7 @@ export function BookingPage({ initialTreatment }: BookingPageProps) {
   return (
     <main
       id="booking-section"
-      className="pt-32 pb-24 px-5 md:px-10 max-w-7xl mx-auto w-full relative z-20"
+      className="pt-24 md:pt-32 pb-16 md:pb-24 px-4 sm:px-5 md:px-10 max-w-7xl mx-auto w-full relative z-20"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Left Editorial Context */}
@@ -157,7 +157,7 @@ export function BookingPage({ initialTreatment }: BookingPageProps) {
         </div>
 
         {/* Right Interactive Form & Confirmation Card */}
-        <div className="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 md:p-10 border border-outline-variant/50 shadow-lg">
+        <div className="lg:col-span-7 bg-surface-container-lowest rounded-xl p-5 sm:p-6 md:p-10 border border-outline-variant/50 shadow-lg">
           {!confirmedRequest ? (
             <BookingForm
               initialTreatment={initialTreatment}

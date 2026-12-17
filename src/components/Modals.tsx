@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
+import { MessageCircle, PhoneCall, X } from 'lucide-react';
 import {
+  buildWhatsAppBookingUrl,
+  CLINIC_INFO,
   GALLERY_ITEMS,
   LEGAL_CONTENT,
   type AppRoute,
@@ -154,10 +156,31 @@ export function MobileDrawer({
             onClose();
             onNavigate('booking');
           }}
-          className="mt-2 inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg uppercase cursor-pointer"
+          className="mt-2 inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg uppercase cursor-pointer"
         >
           Book Appointment
         </button>
+
+        <div className="pt-4 mt-2 border-t border-outline-variant/50 grid grid-cols-2 gap-2.5">
+          <a
+            href={buildWhatsAppBookingUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-3 rounded-full bg-[#1B8A4B] text-pure-white font-label text-label-sm uppercase"
+          >
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+          <a
+            href={`tel:+${CLINIC_INFO.whatsappRaw}`}
+            onClick={onClose}
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-3 rounded-full bg-deep-charcoal text-warm-ivory font-label text-label-sm uppercase"
+          >
+            <PhoneCall className="w-4 h-4" aria-hidden="true" />
+            <span>Call Clinic</span>
+          </a>
+        </div>
       </nav>
     </dialog>
   );
@@ -228,11 +251,11 @@ export function TreatmentDetailModal({
           consultation.
         </p>
       </div>
-      <footer className="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant/40">
+      <footer className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 pt-4 border-t border-outline-variant/40">
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2.5 rounded-full border border-outline-variant text-deep-charcoal font-label text-label-sm uppercase hover:bg-champagne-beige/50 cursor-pointer whitespace-nowrap"
+          className="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-full border border-outline-variant text-deep-charcoal font-label text-label-sm uppercase hover:bg-champagne-beige/50 cursor-pointer whitespace-nowrap"
         >
           Close
         </button>
@@ -245,7 +268,7 @@ export function TreatmentDetailModal({
               onBookTreatment(name);
             }
           }}
-          className="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase hover:opacity-90 cursor-pointer whitespace-nowrap"
+          className="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase hover:opacity-90 cursor-pointer whitespace-nowrap"
         >
           Book This Treatment
         </button>
