@@ -153,6 +153,7 @@ export function HomePage({
           <ImageWithFallback
             src={IMAGES.heroBg}
             alt="Serene woman receiving a professional facial skincare treatment at SKINOLOGY"
+            loading="eager"
             className="w-full h-full object-cover object-center opacity-85"
           />
           <div className="hero-scrim absolute inset-0" />
@@ -167,6 +168,7 @@ export function HomePage({
             <ImageWithFallback
               src={IMAGES.serumEditorial}
               alt=""
+              loading="eager"
               className="w-full h-full object-cover"
             />
           </div>
@@ -188,6 +190,7 @@ export function HomePage({
             <ImageWithFallback
               src={IMAGES.facialCleansing}
               alt=""
+              loading="eager"
               className="w-full h-full object-cover"
             />
           </div>

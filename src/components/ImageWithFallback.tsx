@@ -6,6 +6,7 @@ interface ImageWithFallbackProps {
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  loading?: 'lazy' | 'eager';
 }
 
 export function ImageWithFallback({
@@ -13,6 +14,7 @@ export function ImageWithFallback({
   alt,
   className = 'w-full h-full object-cover',
   fallbackLabel,
+  loading = 'lazy',
 }: ImageWithFallbackProps) {
   const [failed, setFailed] = useState(false);
 
@@ -38,7 +40,8 @@ export function ImageWithFallback({
       src={src}
       alt={alt}
       referrerPolicy="no-referrer"
-      loading="lazy"
+      loading={loading}
+      decoding="async"
       onError={() => setFailed(true)}
       className={className}
     />

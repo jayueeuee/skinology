@@ -65,30 +65,19 @@ export interface LegalSection {
 }
 
 export const IMAGES = {
-  logo: '/assets/aistudio/image_19685359.png',
-  doctorPortrait: '/assets/aistudio/Screenshot_2026-12-04_231819_b5465eec.png',
-  heroBg:
-    'https://lh3.googleusercontent.com/aida/ALJJyrChfUiKV3CdlAibpYgwKItt4wjQQeQYdp0dpgZpOwe3ua66gROCY0g73w3FrswSolvT_FIc6BOjdfYwQnyL8lPIzxlmLw1sz1cWNGXk9yMU09sHRyqXDhm4jjqdOyHM3DbkFe_mdm6H5BkzteYROYXyF06Ew9IWXEOoTD947HOyz5jV_96yEN1sohf9xNotzs0JBRFVCTv1OklEW25n04a8hSP16jeZZ6ER_rCnOn4iq-BMU_W8lNPKs2fe',
-  serumEditorial:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAbSBGxSyTMlWAMEo-Nve9o1AL1d6uJL3v6YeGwuPV069QY-xqvni3xHpMic8P2Nht-uc5VbxxQVXIrwQKdkL9khEFd_D6YbBfIN1mq1rLcUW6AU0hje6Sv-Kzh65qluhRS8zkZ4RL6v8Zksdediboh9J2MXPGEbY-jpKIr04KB_pAUSFVHdimLRkzgn1A54OB8oozDRcSo_ci5_GVi114JBaSPEbHu2GcbXTJxJPXR2JrIyuM8gijsDNTN3YCrTA',
-  facialCleansing:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBq-cTKQ8zEvIzXdGpr-3P_GaucuyHY1cdXr5hoaP7jokNjjUVB3h-jg2Bvq8aqHb8T3kGMCSC6JdI9lQYDhxDL9vkcVEmK8aPTZFvoT2Jhr-tYMUB5jfzWcs3vx4uvUpgF8oMhQ3YznXOpm_vgAZ8kjwcBWPFYmTXJHtbpaiwr9PWpFmdnsT5fppN27Yhv1I_TV_se173Dua1z7zKdJik5HGs4jR_3R5GkFIijpMH0ROIJfEW0EII8lc9mopyqL18KVw',
-  consultationLounge:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDuL1RZQP3xkx2V0-eke4LxRbcKjX7JP-u4x29_1DFe8V8r9MM8k5NNmjq-s_j14ewllW4eabsk9uIGR3LUzGCr0ctyXKEP5qhV3gqVwuVTRbtXeCvhnyewplw08o9KBlHcpv2tIjVi1iEIF-W02F-C-nf9DZhfqxiSUslBL1W2dDRgY_h1HZg1DXYu79EAXgnHFH85nhEqhQRoevn1OBxZTO9XKzuAtzUMigxPYNRrwAmFCI8Et9btY379LhirJB6CuiAenQ',
-  treatmentSuite:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAGFvcNqWBd6CxQ39Yd5zCcJmnv_QyNbNepjpC4lQb8sU9UexE6mgocK-gzR79HFBeGORB4hMGE74DeNxDdqkDil0rY3WgKrJUHWQ29p9FifojGl0FlUBfalnV1Zh7hIqWd3TcQtb03GJgniKHc505cnmdgGBxVMpi2NfT2kcannDRpUD2at9MSsE7aqnhZXkBK-VdeeKYHCgXKUJh8gCugbRl0MUWMxCo9f8aUXQHwIN5cO3tTEOblSStm',
-  skinRejuvenationLed:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDE3uS0pSi3-EKZm4714ym77kfHN-VPhheipQi2-xc4rNiW-PBP3L3bd0mnYT4zffHMa3fhahqG7kJV_mudjjKd1Th0Rj2Xe01urQcrSBhT4No0OqdPh70kNpGWHkSaU59xVl1anWwlapyduK-lkahffAuiPYewWEYq_WKOAt8dGQblioanl1mXq-f5K1gMehgFe96NV8eiyEXKoas_i4LKIVNZORqHKKjre2MfZwjCQMAfPz8n-TuMCvdxTja6FPE',
-  laserSystem:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDlF9a8n7TJADnxtRPD6wEDiX1ZlXCd_6ynRiM5EbQyZ0Iwt_10PCmrAo7-DFbeha_GX5Ifoeq-7zIaYDc5vRx-aRu6pEaudlcbGfNfiXb8DxrjQtCpPqZkvz88BinZYsZzKuLu-m9J1QTd_v5ZwtOjdfjsOFeA2Lb_OPsoeR5PXUv_MNHqxTEIhDPWUr1f3TTO40rwOe0X2wMBI0Jb8UcGLfW-WofbNRhrVviDVM5uiQfgBKcXYtYFMJ0',
-  acneCare:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDPONGVYS8ghIn3X9AaQa0CzyW1ubpZA0kOGET5yxtdoqAMgjFpiMbjZcEJNYE7O0Q6moXOr0-9A5ccXnOTIcRRXn3APAGTUqUj-oXjdA9aavLmuAfQ0nh2JpmMNyJ_a3m9u7ytGOnvFn3lsTroeNDdrTer1Gf_I5e7W6qI87LOAkHezE7mnA3uCc8DBCM31_1xWdIt8XgMktbOs1DhLOs5dD1nTeCpX51xrBa3xcDg_b3TGxi3jtAvejesyqtKRdA',
-  skinBrightening:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDmhQY6c1NbUA-0Nofw2dlDppxQXtoGIPjnE5YPEj9dEnjSIynq7Y5erSBjARDHc3IHXxH3aDlEQk0I6Sw_wZsnYtvhNRtJAvf_Kf-SvLAd3h60UEq0KOSmL9okr-ENt5qMSawV4wNYBTdxjXreXZf3tfa7601j2lSo1i8LOV7V1gJP7TSGy6gFz_IRDIsHhtHS76qEDF3B1g5ruDi5eRziofnugXIhLlxSc7OW7wTqXF4Sq2seZGJbcm4y6jabe_Y',
-  antiAging:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDkY69DDyOJ_qDEXgV-_ExTDkK_jdM_UgoEkKqEf7jGR2Qd4WAFxWkh7_-9qRGERxJBRQ6La-pT5yzg2fZrIp1gBVwWrGJ93Ov_kxmxUBIim5FjWSye6cB15UhODUEKQLiwqcDi1Ojmg0NECrSzb1LTPUTD-s54J8T2px_nr6U2Ma7srWCymqozCqFO5jIG413I2LzqdFVz-hGOXdEwgn0a5lGzIzd5wMUh59YlxHwHt8zufygRmOADYiun6PK3lA',
-  hydrafacialUnit:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBEzSRJneYlcysiRpcwMupYFi-yMAFM_YRoMY2rq7jctDalI9dX_B-ZW1SLl_l7aciMZyZmfWiCMpPaLJF6o1AvLRTMiD7juLB90mcuiZxP1Zzs9QByUR8Og6p9kuiLFSPm3tsWNN9-posEktdUeScq8luftSvOg4QtkVS62bbXlgritXcvW3EaMpt5_LfaT4PNw0XpAv4zhF6Jg9gey0SIEjpVKMsKZtKxNiX9iaBRNo9V8nUOTy21bFK0qdIi4FjfJUs',
+  logo: '/images/skinology-logo.png',
+  doctorPortrait: '/images/doctor-portrait.jpg',
+  heroBg: '/images/hero-sanctuary.jpg',
+  serumEditorial: '/images/serum-editorial.jpg',
+  facialCleansing: '/images/medi-facial-ritual.jpg',
+  consultationLounge: '/images/consultation-lounge.jpg',
+  treatmentSuite: '/images/hydrafacial-suite.jpg',
+  skinRejuvenationLed: '/images/hydrafacial-suite.jpg',
+  laserSystem: '/images/laser-system.jpg',
+  acneCare: '/images/serum-editorial.jpg',
+  skinBrightening: '/images/medi-facial-ritual.jpg',
+  antiAging: '/images/hero-sanctuary.jpg',
+  hydrafacialUnit: '/images/hydrafacial-suite.jpg',
 };
 
 export const DOCTOR_PROFILE: DoctorProfile = {
@@ -207,19 +196,19 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: 'Relaxing facial cleansing and massage ritual',
   },
   {
-    src: IMAGES.skinRejuvenationLed,
-    caption: 'Calm Light Rejuvenation',
-    alt: 'LED light skin rejuvenation session',
-  },
-  {
-    src: IMAGES.skinBrightening,
+    src: IMAGES.serumEditorial,
     caption: 'Brightening Serum Care',
-    alt: 'Luminous brightening serum drop application',
+    alt: 'Botanical serum editorial formulation display',
   },
   {
-    src: IMAGES.antiAging,
-    caption: 'Sculpting & Anti-Aging Care',
-    alt: 'Gentle facial contouring and sculpting care',
+    src: IMAGES.treatmentSuite,
+    caption: 'Calm Rejuvenation Suite',
+    alt: 'Hydro-facial and aesthetic rejuvenation suite',
+  },
+  {
+    src: IMAGES.consultationLounge,
+    caption: 'Private Ladies Sanctuary',
+    alt: 'Warm sunlit consultation and skincare lounge',
   },
 ];
 
@@ -239,8 +228,8 @@ export const EQUIPMENT_ITEMS: EquipmentItem[] = [
     title: '[Editable: Integrated Treatment Suite]',
     description:
       'Private, sunlit ladies-only clinical suite designed for hygiene, comfort, and precision dermatological care.',
-    src: IMAGES.treatmentSuite,
-    alt: 'SKINOLOGY treatment suite with bed and aesthetic unit',
+    src: IMAGES.consultationLounge,
+    alt: 'SKINOLOGY private aesthetic consultation lounge and suite',
   },
   {
     id: 'hydro-workstation',
